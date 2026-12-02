@@ -29,20 +29,33 @@ message (VERBOSE "Processing 'tests/sources/blinky/'...")
 
 # -----------------------------------------------------------------------------
 
+
+
 # The source code for a blinky test.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
-# Visibility keywords: INTERFACE passes properties up to targets that link
-# against it.
+# Visibility keywords: PRIVATE applies to the target itself; INTERFACE passes
+# properties up to targets that link against it; PUBLIC does both.
 add_library (test-blinky-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_include_directories (test-blinky-interface INTERFACE "include")
+target_include_directories (
+  test-blinky-interface 
+  INTERFACE "include"
+)
 
-target_sources (test-blinky-interface INTERFACE "src/main.cpp")
+target_sources (
+  test-blinky-interface
+  INTERFACE "src/main.cpp"
+)
 
-target_link_libraries (test-blinky-interface INTERFACE "micro-os-plus::iii")
+target_link_libraries (
+  test-blinky-interface 
+  INTERFACE "micro-os-plus::iii"
+)
 
-xpack_display_target_lists (test-blinky-interface)
+if (COMMAND xpack_display_target_lists)
+  xpack_display_target_lists (test-blinky-interface)
+endif ()
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -56,7 +69,12 @@ xpack_display_target_lists (test-blinky-interface)
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (test::blinky ALIAS test-blinky-interface)
-message (VERBOSE "> test::blinky -> test-blinky-interface")
+add_library (
+  test::blinky ALIAS test-blinky-interface
+)
+message (
+  VERBOSE
+  "> test::blinky -> test-blinky-interface"
+)
 
 # -----------------------------------------------------------------------------
