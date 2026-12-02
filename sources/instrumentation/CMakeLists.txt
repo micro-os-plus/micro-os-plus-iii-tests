@@ -29,8 +29,6 @@ message (VERBOSE "Processing 'tests/sources/instrumentation/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
 # The source code for an instrumentation test.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
@@ -38,20 +36,15 @@ message (VERBOSE "Processing 'tests/sources/instrumentation/'...")
 # properties up to targets that link against it; PUBLIC does both.
 add_library (test-instrumentation-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_include_directories (
-  test-instrumentation-interface 
-  INTERFACE "include"
-)
+target_include_directories (test-instrumentation-interface INTERFACE "include")
 
 target_sources (
-  test-instrumentation-interface
-  INTERFACE "src/main.cpp"
-            "src/SEGGER_SYSVIEW_Config.cpp"
+  test-instrumentation-interface INTERFACE "src/main.cpp"
+                                           "src/SEGGER_SYSVIEW_Config.cpp"
 )
 
 target_link_libraries (
-  test-instrumentation-interface 
-  INTERFACE "micro-os-plus::iii"
+  test-instrumentation-interface INTERFACE "micro-os-plus::iii"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -70,12 +63,7 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::instrumentation ALIAS test-instrumentation-interface
-)
-message (
-  VERBOSE
-  "> test::instrumentation -> test-instrumentation-interface"
-)
+add_library (test::instrumentation ALIAS test-instrumentation-interface)
+message (VERBOSE "> test::instrumentation -> test-instrumentation-interface")
 
 # -----------------------------------------------------------------------------

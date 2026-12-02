@@ -29,8 +29,6 @@ message (VERBOSE "Processing 'tests/sources/cmsis-os-validator/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
 # The configuration for the Arm CMSIS RTOS validator test.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
@@ -39,13 +37,11 @@ message (VERBOSE "Processing 'tests/sources/cmsis-os-validator/'...")
 add_library (test-cmsis-os-validator-interface INTERFACE EXCLUDE_FROM_ALL)
 
 target_include_directories (
-  test-cmsis-os-validator-interface 
-  INTERFACE "include"
+  test-cmsis-os-validator-interface INTERFACE "include"
 )
 
 target_link_libraries (
-  test-cmsis-os-validator-interface 
-  INTERFACE "micro-os-plus::iii"
+  test-cmsis-os-validator-interface INTERFACE "micro-os-plus::iii"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -64,12 +60,9 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::cmsis-os-validator ALIAS test-cmsis-os-validator-interface
-)
-message (
-  VERBOSE
-  "> test::cmsis-os-validator -> test-cmsis-os-validator-interface"
+add_library (test::cmsis-os-validator ALIAS test-cmsis-os-validator-interface)
+message (VERBOSE
+         "> test::cmsis-os-validator -> test-cmsis-os-validator-interface"
 )
 
 # -----------------------------------------------------------------------------

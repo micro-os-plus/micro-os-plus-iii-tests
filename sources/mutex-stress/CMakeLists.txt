@@ -29,8 +29,6 @@ message (VERBOSE "Processing 'tests/sources/mutex-stress/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
 # The source code for a mutex stress test.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
@@ -38,20 +36,14 @@ message (VERBOSE "Processing 'tests/sources/mutex-stress/'...")
 # properties up to targets that link against it; PUBLIC does both.
 add_library (test-mutex-stress-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_include_directories (
-  test-mutex-stress-interface 
-  INTERFACE "include"
-)
+target_include_directories (test-mutex-stress-interface INTERFACE "include")
 
 target_sources (
-  test-mutex-stress-interface
-  INTERFACE "src/main.cpp"
-            "src/test.cpp"
+  test-mutex-stress-interface INTERFACE "src/main.cpp" "src/test.cpp"
 )
 
 target_link_libraries (
-  test-mutex-stress-interface 
-  INTERFACE "micro-os-plus::iii"
+  test-mutex-stress-interface INTERFACE "micro-os-plus::iii"
 )
 
 if (COMMAND xpack_display_target_lists)
@@ -70,12 +62,7 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::mutex-stress ALIAS test-mutex-stress-interface
-)
-message (
-  VERBOSE
-  "> test::mutex-stress -> test-mutex-stress-interface"
-)
+add_library (test::mutex-stress ALIAS test-mutex-stress-interface)
+message (VERBOSE "> test::mutex-stress -> test-mutex-stress-interface")
 
 # -----------------------------------------------------------------------------

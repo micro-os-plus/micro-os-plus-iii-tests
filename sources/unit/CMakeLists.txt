@@ -29,8 +29,6 @@ message (VERBOSE "Processing 'tests/sources/unit/'...")
 
 # -----------------------------------------------------------------------------
 
-
-
 # The source code for the unit tests.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html?highlight=interface#interface-libraries
@@ -38,23 +36,14 @@ message (VERBOSE "Processing 'tests/sources/unit/'...")
 # properties up to targets that link against it; PUBLIC does both.
 add_library (test-unit-interface INTERFACE EXCLUDE_FROM_ALL)
 
-target_include_directories (
-  test-unit-interface 
-  INTERFACE "include"
-)
+target_include_directories (test-unit-interface INTERFACE "include")
 
 target_sources (
-  test-unit-interface
-  INTERFACE "src/main.cpp"
-            "src/test-c-api.c"
-            "src/test-memory.cpp"
-            "src/test-rtos.cpp"
+  test-unit-interface INTERFACE "src/main.cpp" "src/test-c-api.c"
+                                "src/test-memory.cpp" "src/test-rtos.cpp"
 )
 
-target_link_libraries (
-  test-unit-interface 
-  INTERFACE "micro-os-plus::iii"
-)
+target_link_libraries (test-unit-interface INTERFACE "micro-os-plus::iii")
 
 if (COMMAND xpack_display_target_lists)
   xpack_display_target_lists (test-unit-interface)
@@ -72,12 +61,7 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library (
-  test::unit ALIAS test-unit-interface
-)
-message (
-  VERBOSE
-  "> test::unit -> test-unit-interface"
-)
+add_library (test::unit ALIAS test-unit-interface)
+message (VERBOSE "> test::unit -> test-unit-interface")
 
 # -----------------------------------------------------------------------------
