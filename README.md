@@ -1,2 +1,2 @@
-# micro-os-plus-iii-tests
-A source library package with the µOS++ IIIe tests
+This project does not use the `master` branch, please
+switch to the `xpack` branch to access the project files.
