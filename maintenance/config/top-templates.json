@@ -17,6 +17,5 @@
     "0.23.2"
   ],
   "skipCiTests": true,
-  "skipMeson": true,
-  "useSelfHostedRunners": false
+  "skipMeson": true
 }
