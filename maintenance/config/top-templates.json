@@ -2,7 +2,9 @@
   "descriptiveName": "µOS++ IIIe Tests",
   "permalinkName": "micro-os-plus-iii-tests",
   "preferredName": "µOS++ IIIe Tests",
-  "xcdlExportPattern": "sources/**/xcdl-*.json*",
+  "xcdlExportPatterns": [
+    "sources/**/xcdl-*.json*"
+  ],
   "githubActionsNodeVersions": [
     "24"
   ],
