@@ -111,7 +111,7 @@ into `xpack`.
 
 ### Overview
 
-The µOS++ IIIe are generally portable and can run on all supported platforms.
+The µOS++ IIIe tests are generally portable and can run on all supported platforms.
 
 They are in a separate project because the same tests are needed by
 each sub-project to run by GitHub CI jobs.
